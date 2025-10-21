@@ -81,17 +81,17 @@ public class CalculadoraIP {
         return enderecoBroadcast.substring(0, lastDot + 1) + "254";
     }
 
-    public static char determinarClasse(String ip) {
+    public static String determinarClasse(String ip) {
         int cidrPadrao = obterMascaraPadrao(ip);
         switch (cidrPadrao) {
             case 8:
-                return 'A';
+                return "A";
             case 16:
-                return 'B';
+                return "B";
             case 24:
-                return 'C';
+                return "C";
             default:
-                return 'D'; 
+                return "D/E ou indefinida"; 
         }
     }
 
@@ -132,7 +132,7 @@ public class CalculadoraIP {
 
     public static void exibirInformacoes(String ip, int cidr) {
         String[] octetos = ip.split("\\.");
-        char classe = determinarClasse(ip);
+        String classe = determinarClasse(ip);
         String networkAddr = calcularEnderecoRede(octetos, cidr);
         String broadcastAddr = calcularEnderecoBroadcast(octetos, cidr);
 
